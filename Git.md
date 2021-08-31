@@ -20,7 +20,8 @@ Pull (Remote -> Local)
 ```
 git pull origin main
 ```
-
+`git pull` = `git fetch; git merge`  
+`git pull --rebase` = `git fetch; git rebase`
 ## Upload  
 Add (Local Directory -> Local Staging)  
 ```
