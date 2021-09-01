@@ -10,22 +10,22 @@ package/
 workspace/
   src/
     CMakeLists.txt
-    package_1/
-      CMakeLists.txt
-      package.xml 
+    package_1/        |
+      CMakeLists.txt  | Package 1
+      package.xml     |
     ...
-    package_n/
-      CMakeLists.txt
-      package.xml
+    package_n/        |
+      CMakeLists.txt  | Package n
+      package.xml     |
 ```
 # Creating a catkin Workspace  
 ```
-$ mkdir src
-$ catkin_make
-$ source devel/setup.sh # setup ROS_PACKAGE_PATH
+workspace$ mkdir src
+workspace$ catkin_make
+workspace$ source devel/setup.sh # setup ROS_PACKAGE_PATH
 ```
 ```
-# result
+# result of catkin_make
 workspace/
   build/           # new
   devel/           # new
@@ -35,7 +35,10 @@ workspace/
 # Creating a catkin Package: CMakeLists.txt & package.xml
 ```
 # catkin_create_pkg {package} {depends}
+Without Workspace:
 $ catkin_create_pkg package rospy message_generation std_msgs mavros_msgs sensor_msgs geometry_msgs geographic_msgs
+With Workspace:
+workspace/src$ catkin_create_pkg package rospy message_generation std_msgs mavros_msgs sensor_msgs geometry_msgs geographic_msgs
 ```
 ```
 # result
@@ -123,10 +126,10 @@ find_package(catkin REQUIRED COMPONENTS
 # Building Package and Workspace
 Without Workspace  
 ```
-$ cmake .
-$ make
+package$ cmake .
+package$ make
 ```
 With Workspace  
 ```
-$ catkin_make
+workspace$ catkin_make
 ```
