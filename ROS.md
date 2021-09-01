@@ -193,6 +193,21 @@ def stateCb(msg):
 
 rospy.Subscriber('/mavros/state', State, stateCb)
 ```
+## Service Client
+```
+from mavros_msgs.srv import CommandBool
+
+arming_client = rospy.ServiceProxy('/mavros/cmd/arming', CommandBool)
+
+arming_client(True)
+```
+```
+from mavros_msgs.srv import SetMode
+
+set_mode_client = rospy.ServiceProxy('mavros/set_mode', SetMode)
+
+set_mode_client(base_mode=0, custom_mode="OFFBOARD")
+```
 
 # Running a Node
 ```
@@ -202,5 +217,5 @@ $ roscore
 package$ . devel/setup.sh
 package$ rosrun package main_node.py
 ```
-```.``` equal to ```source``` in bash
+```.``` is equal to ```source``` in bash
 <!-- # Creating a Launch -->
