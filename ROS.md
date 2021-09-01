@@ -18,6 +18,7 @@ workspace/
       CMakeLists.txt  | Package n
       package.xml     |
 ```
+
 # Creating a catkin Workspace  
 ```
 workspace$ mkdir src
@@ -32,6 +33,7 @@ workspace/
   src/
     CMakeLists.txt # new
 ```
+
 # Creating a catkin Package: CMakeLists.txt & package.xml
 ```
 # catkin_create_pkg {package} {depends}
@@ -123,6 +125,7 @@ find_package(catkin REQUIRED COMPONENTS
   <depend>geographic_msgs</depend>
 </package>
 ```
+
 # Building Package and Workspace
 Without Workspace  
 ```
@@ -133,3 +136,71 @@ With Workspace
 ```
 workspace$ catkin_make
 ```
+
+# Creating a Node in Python
+## Prepare an Environment
+```
+package$ mkdir scripts
+package/scripts$ touch main_node.py
+package/scripts$ chmod +x main_node.py
+```
+## Creating a Basic Node
+Publisher-Friendly
+```
+#!/usr/bin/env python
+import rospy
+
+rospy.init_node('main', anonymous=True)
+r = rospy.Rate(10.0)
+while not rospy.is_shutdown():
+  rospy.loginfo("a") # Works To Do
+  r.sleep()
+```
+```init_node```: initiates a node with node name  
+&nbsp;&nbsp;&nbsp;&nbsp;argument ```anonymous```: ```True``` randomizes node name internally so that we don't care about name conflict  
+```Rate```: instantiates ```Rate``` and sets min interval time for ```sleep``` method
+  
+Subscriber-Friendly
+```
+#!/usr/bin/env python
+import rospy
+
+rospy.init_node('main', anonymous=True)
+rospy.spin()
+```
+```spin```: keeps the process from existing until the node terminates
+## Publisher
+```
+from geometry_msgs.msg import PoseStamped
+
+p = rospy.Publisher('/mavros/setpoint_position/local', PoseStamped, queue_size=10)
+while not rospy.is_shutdown():
+  pose = PoseStamped()
+
+  pose.header.stamp = rospy.Time.now()
+  pose.pose.position.x = point.x
+  pose.pose.position.y = point.y
+  pose.pose.position.z = point.z
+
+  p.publish(pose)
+```
+## Subscriber
+```
+from mavros_msgs.msg import State
+
+def stateCb(msg):
+  rospy.loginfo("Current mode: %s, Vehicle armed: %r" % (msg.mode, msg.armed))
+
+rospy.Subscriber('/mavros/state', State, stateCb)
+```
+
+# Running a Node
+```
+$ roscore
+```
+```
+package$ . devel/setup.sh
+package$ rosrun package main_node.py
+```
+```.``` equal to ```source``` in bash
+<!-- # Creating a Launch -->
